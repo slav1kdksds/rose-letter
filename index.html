@@ -30,7 +30,7 @@ button svg{width:16px}
 <body>
 <main>
 <header><h1>Для тебя</h1><i aria-hidden="true"><svg viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M10 16C8 14 1 10 1 5.5S7-1 10 4C13-1 19 1 19 5.5S12 14 10 16Z"/></svg></i></header>
-<canvas role="img" aria-label="Из светящихся символов распускается роза с зелёными листьями и превращается в бьющееся сердце."></canvas>
+<canvas role="img" aria-label="Из букв слова «люблю» распускается объёмная роза. Она поворачивается и превращается во вращающееся сердце."></canvas>
 <footer><p>Пусть сегодняшний день<br>станет чуть теплее.</p></footer>
 <button disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.2 7"/></svg>Ещё раз</button>
 </main>
@@ -44,90 +44,115 @@ function ease(t){t=clamp(t);return t*t*(3-2*t)}
 let seed=27453;
 function rand(){seed=seed*16807%2147483647;return seed/2147483647}
 function surface(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;return c}
-const model=surface(400,520),g=model.getContext('2d',{willReadFrequently:true});
-function shade(d,axis,colors,rim,width=3){
-  let path=new Path2D(d),grad=g.createLinearGradient(...axis);
-  colors.forEach((v,i)=>grad.addColorStop(i/(colors.length-1),v));
-  g.fillStyle=grad;g.fill(path);g.lineJoin='round';
-  if(rim){g.strokeStyle=rim;g.lineWidth=width;g.stroke(path)}
-}
-function line(d,c,w){g.lineWidth=w;g.strokeStyle=c;g.stroke(new Path2D(d))}
-function rose(){
-  g.clearRect(0,0,400,520);
-  const leaf=['#beffd0','#3dce93','#0b765d','#195243'];
-  shade('M182 508 C212 429 155 350 195 187 L212 189 C170 330 225 435 182 508',[186,360,209,360],['#259469','#71e6a3','#196653'],'#46b884',2);
-  line('M194 416 Q189 373 130 347 M188 361 Q199 305 268 285','#67da98',6);
-  shade('M186 393 C151 355 91 405 44 311 C105 333 139 279 186 393',[102,313,125,383],leaf,'#51bf91');
-  line('M53 316 Q72 341 137 355 Q168 365 184 390 M101 345 L81 355 M136 355 L116 369 M136 354 L116 332','#9ffab4',3);
-  shade('M210 317 C223 237 289 266 349 228 C315 318 278 311 210 317',[265,245,282,308],leaf,'#5ed699');
-  line('M206 321 Q235 289 284 275 Q316 267 341 235 M256 284 L274 296 M293 271 L309 278 M253 283 L259 266','#bcffc5',3);
-  shade('M194 242 Q180 210 123 206 Q169 200 198 222 Q228 193 274 198 Q223 212 205 249Z',[168,208,186,248],leaf,'#58cc85');
-  shade('M194 455 L212 430 L195 438 M182 329 L165 304 L184 313',[172,325,197,325],leaf);
-  g.save();g.translate(201,123);g.rotate(-.14);g.translate(-201,-123);
-  const pink='#ffb3b0',rim='#ff828f',dark='#5a012c';
-  const petal=(d,axis,colors,border=rim,w=5)=>shade(d,axis,colors,border,w);
-  petal('M80 119 Q69 60 124 48 Q140 13 183 20 Q229 5 253 39 Q323 32 319 102 L236 189Z',[210,19,208,127],['#ffacaa','#fa386a','#890832',dark]);
-  petal('M106 119 Q90 53 162 44 Q217 33 268 99 L187 170Z',[142,45,177,106],['#ff8591','#cc174a',dark],pink);
-  petal('M152 87 C160 27 257 30 277 73 Q290 106 233 145Z',[257,44,218,122],['#ffb0ac','#f83165','#70012b',dark],pink);
-  petal('M137 96 C168 51 228 49 240 80 Q241 104 172 121Z',[190,61,195,102],['#ff7381','#a30743',dark]);
-  petal('M227 104 C228 75 182 64 172 88 Q174 103 210 107 Q187 83 200 88 Q209 89 208 96Z',[200,74,201,109],['#ffb29c','#fb3266','#8c0735'],pink,3);
-  petal('M139 55 Q121 89 211 111 Q245 128 248 168 L149 178 Q80 107 139 55',[118,80,170,152],['#ff98a0','#ec2458','#87082e',dark],rim);
-  petal('M279 62 C268 121 160 84 135 183 L208 192 Q315 145 279 62',[220,97,245,156],['#ff898a','#ec134d','#910332',dark],pink);
-  petal('M202 219 C107 239 77 176 68 144 Q56 107 35 91 Q88 70 128 113 C169 162 239 125 259 205Z',[145,114,106,210],['#ff9997','#f92d5b','#bf043f','#620329'],pink,5);
-  petal('M117 195 C145 117 237 161 284 102 Q318 69 365 99 C329 115 358 195 231 222 C190 234 154 208 117 195',[250,127,269,223],['#ff948a','#ff3058','#b60640','#59052a'],pink,5);
-  petal('M84 160 C129 182 184 138 245 184 Q278 207 312 180 Q270 233 192 230 Q115 221 84 160',[188,162,183,229],['#ff9b95','#ed204d','#9c0534','#4d0425'],'#ff647c',3);
-  g.restore();
-}
-function heart(){
-  g.clearRect(0,0,400,520);
-  const shape=new Path2D('M200 411 C161 362 30 296 30 191 C30 85 155 71 200 151 C245 71 370 85 370 191 C370 296 239 362 200 411Z');
-  g.save();g.clip(shape);g.fillStyle='#bd0a46';g.fillRect(0,0,400,520);
-  function light(x,y,r,from,to){let a=g.createRadialGradient(x,y,0,x,y,r);a.addColorStop(0,from);a.addColorStop(1,to);g.fillStyle=a;g.fillRect(0,0,400,520)}
-  light(115,183,135,'#ffb994','#ff165700');light(273,175,114,'#ff8b89','#ff093e00');
-  light(175,223,187,'#ff305644','#66002399');
-  line('M66 189 Q74 133 127 136 M255 140 Q289 120 316 147','#ffc5ae',8);
-  g.restore();g.strokeStyle='#ff5579';g.lineWidth=12;g.stroke(shape);
-  g.strokeStyle='#ffd6bb';g.lineWidth=3.5;g.stroke(shape);
-}
-function sample(dx,dy){
-  let data=g.getImageData(0,0,400,520).data, out=[];
-  for(let y=1;y<520;y+=dy)for(let x=1;x<400;x+=dx){
-    let k=4*(floor(y)*400+floor(x));
-    if(data[k+3]<100)continue;
-    let [r,b,c]=data.subarray(k,k+3);
-    const green=b>r, power=green?b:r;
-    let tones=green?['#167660','#219668','#4bc286','#85edab','#d6ffc2']:
-    ['#650320','#a00833','#e31b49','#ff3659','#ff7788','#ffb9b7','#fff2dd'];
-    let level=green?(b-61)/206:((r-64)*.53+b*.7)/240;
-    let color=floor(clamp(level+rand()*.14-.08)*(tones.length-.001));
-    out.push({x:x-200,y:y-260,color:tones[color],alpha:.72+rand()*.28,green,level,power});
-  }
-  return out;
-}
-rose();
-let points=sample(4.55,7);
-heart();
-let end=sample(4.7,7);
-function shuffle(a){for(let i=a.length-1;i>0;i--){let j=floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}
-shuffle(end);shuffle(points);
-const alphabet='XVRMW0Y#@&*+xso%1><:';
-const atlas=surface(40*alphabet.length,40*14),ink=atlas.getContext('2d'),colors=[];
-ink.textAlign='center';ink.textBaseline='middle';ink.font='bold 25px Consolas, Menlo, monospace';
-function row(c){
-  if(!colors.includes(c)){
-    let j=colors.push(c)-1;ink.fillStyle=c;
-    for(let i=0;i<alphabet.length;i++)ink.fillText(alphabet[i],i*40+20,40*j+21);
-  }
-  return colors.indexOf(c)*40;
-}
-const count=Math.max(points.length,end.length);
-const field=Array.from({length:count},(_,i)=>{
-  let a=points[i%points.length],b=end[i%end.length],f=rand()*6.28;
-  let type=(a.level>.8?'MW#@&Y0':a.level<.22?'sx+:1<>':alphabet);
-  return {a,b,ar:row(a.color),br:row(b.color),s:40*alphabet.indexOf(type[floor(rand()*type.length)]),
-  f,r:290+rand()*218,lag:rand()*.85+(240-a.y)*.0018,delay:rand()*.74,twist:rand()*2-1,
-  extraA:i>=points.length,extraB:i>=end.length};
+// The same letters form every surface. Coordinates use +y down and +z toward the viewer.
+const word='люблю',tau=PI*2, rose=[],heart=[],layers=[];
+const reds=['#660626','#85082f','#ae0c38','#ce103f','#ed1a4c','#ff3058','#ff4768','#ff6378','#ff8790','#ffa699','#ffc2ac','#ffe9d0'];
+const greens=['#0f4e42','#16604a','#177355','#1b8963','#24a173','#35b781','#59cb91','#7bdd99','#95eca5','#acffc3','#ceffcc','#e2ffdf'];
+const atlas=surface(40*word.length,40*24),ink=atlas.getContext('2d');
+ink.textAlign='center';ink.textBaseline='middle';ink.font='bold 27px Consolas, Menlo, monospace';
+[...reds,...greens].forEach((color,j)=>{
+  ink.fillStyle=color;
+  for(let i=0;i<word.length;i++)ink.fillText(word[i],i*40+20,40*j+19);
 });
+function point(list,x,y,z,tone,letter,group=-1){
+  const p={x,y,z,tone,group,letter:(letter%5)*40,noise:rand()-.5,phase:rand()*tau,
+    dx:0,dy:0,dz:0,sx:0,sy:0,depth:0,alpha:0,size:0,color:0,key:0,nx:0,ny:0,nz:0};
+  list.push(p);return p;
+}
+// Each petal wraps around the axis. The rim rolls outward independently of its base.
+function makeBloom(){
+  const rings=[
+    // petals, open radius, height, spread, bud radius, angular offset
+    [3,16,167,1.52,10,.8],
+    [4,39,158,1.23,21,1.55],
+    [5,67,142,1.01,33,.3],
+    [5,104,121,.95,43,1.1],
+    [6,151,87,.82,54,.44]
+  ];
+  rings.forEach(([count,R,H,wide,B,offset],ring)=>{
+    for(let i=0;i<count;i++){
+      const origin=offset+tau*i/count,group=layers.length;
+      layers.push({delay:1.7+(4-ring)*.2+rand()*.36,amount:0});
+      let length=H+rand()*12-5,rows=Math.ceil((H+R*.38)/7.4);
+      const phase=rand()*tau,skew=(rand()-.5)*.24;
+      for(let j=0;j<=rows;j++){
+        const v=j/rows,top=ease((v-.78)/.22),side=sin(v*PI*.72);
+        const span=wide*(.46+.54*side)*(1-.16*top);
+        const reach=(.12+.77*sin(1.38*v)+.14*top)*R;
+        const cols=Math.max(2,Math.round(2*span*reach/6.4));
+        for(let k=0;k<=cols;k++){
+          let u=(k/cols-.5)*2;
+          const fold=u*u, edge=abs(u), ruffle=sin(5*u+phase)+.42*sin(11*u+phase);
+          const angle=origin+span*u+.39*v+skew*v;
+          const roll=top*(1-fold);
+          const y=-length*v+v*v*((13+ring*4)*fold+u*5-3*ruffle)+roll*(ring*3);
+          const r=reach*(1-.28*fold+.105*u)+roll*(R*.06+2*ruffle);
+          const ax=sin(angle)*r,az=cos(angle)*r;
+          const budR=B*(.28+sin(2.42*v)*.78)*(1-.12*fold+.09*u);
+          const budY=-(154+ring*1.5)*v+v*v*(25*fold+4*u-2.5*ruffle);
+          const a0=origin+span*u*1.09+.66*v;
+          const rim=j===rows?1:j===rows-1?.52:0;
+          let tone=.045+.42*v-.22*fold+.47*rim+.07*roll+.06*sin(phase+u*3)+.07*u;
+          if(k===0||k===cols)tone+=.16;
+          const p=point(rose,sin(a0)*budR,budY,cos(a0)*budR,tone,k+j,group);
+          p.dx=ax-p.x;p.dy=y-p.y;p.dz=az-p.z;
+          p.nx=sin(angle);p.nz=cos(angle);
+        }
+      }
+    }
+  });
+}
+function stemX(v){return 13*sin(v*4.9)-7*v}
+function foliage(){
+  for(let i=0;i<=52;i++){
+    const t=i/52,r=7-4.9*t+5*exp(-((t-.05)**2)*700),y=304*t-20;
+    for(let k=0;k<5;k++){
+      const a=k*tau/5;
+      point(rose,stemX(t)+r*sin(a),y,r*cos(a)+6*sin(8*t),.41+.22*cos(a+.8),k+i,-2);
+    }
+  }
+  for(const [angle,at,length,rise,width] of [[1.14,136,146,101,30],[4.5,194,139,92,32],[3.18,102,92,55,18]]){
+    const sn=sin(angle),cs=cos(angle),cx=stemX((at+20)/304);
+    for(let j=0;j<=30;j++){
+      const v=j/30;
+      let w=width*Math.pow(Math.max(0,sin(PI*(v-.12)/.88)),1.28)*(1+.065*cos(3*j));
+      const n=Math.round(w/6);
+      for(let k=-n;k<=n;k++){
+        let u=k/(n||1),s=w*u,radial=length*v-.46*s;
+        const y=at-rise*v-7*sin(v*PI*2)-s*.84;
+        let z=.52*s-13*sin(PI*v)*(u*u)+10*sin(v*4);
+        const vein=(k===0||abs(k)===n);
+        const tone=vein?.79:.41+.16*u+.09*cos(j*1.35-abs(k)*1.6);
+        point(rose,cx+sn*radial+cs*z,y,cs*radial-sn*z,tone,k+n+j,-2);
+      }
+    }
+  }
+  for(let i=0;i<6;i++)for(let j=0;j<10;j++){
+    const a=i*tau/6+.032*j;
+    point(rose,(8+j*4)*sin(a),7-j*1.4,(8+j*4)*cos(a),.44+.025*j,j,-2);
+  }
+}
+// A rounded heart is built from elliptical cross-sections with a groove between the lobes.
+function makeHeart(){
+  const slices=78;
+  for(let i=0;i<=slices;i++){
+    const a=(i/slices-.5)*PI, x=sin(a),u=abs(x),edge=cos(a);
+    const top=-76-75*Math.sqrt(Math.max(0,4*u*(1-u)))*(1-.47*exp(-15*u))-13*u;
+    const bottom=155-130*u+21*sin(PI*u)-104*(1-edge);
+    const center=(top+bottom)/2, ry=(bottom-top)/2;
+    const rz=82*edge*(.83+.24*sin(u*PI));
+    const steps=Math.max(1,Math.round(PI*(ry+rz)/7.65));
+    for(let k=0;k<steps;k++){
+      const b=tau*(k+.12*sin(i*.9))/steps, s=sin(b),c=cos(b);
+      const z=rz*s*(1-.14*c);
+      const p=point(heart,x*160,center+ry*c,z,.48,i+Math.round(b*18));
+      let nx=x-.28*Math.sign(x)*Math.max(0,-c)*(1-u)**3,ny=c*edge,nz=s*edge*1.28;
+      const mag=hypot(nx,ny,nz)||1;
+      p.nx=nx/mag;p.ny=ny/mag;p.nz=nz/mag;
+    }
+  }
+}
+makeBloom();foliage();makeHeart();
 const dust=Array.from({length:145},(_,i)=>({x:rand(),y:rand(),r:.35+rand()*.86,f:rand()*6.28,s:.2+rand(),star:i<13}));
 let w,h,unit,bg;
 function resize(){
@@ -136,7 +161,7 @@ function resize(){
   const pixel=Math.min(2.5,window.devicePixelRatio||1);
   screenCanvas.width=Math.round(w*pixel);screenCanvas.height=Math.round(h*pixel);
   ctx.setTransform(pixel,0,0,pixel,0,0);
-  unit=Math.min(w/375,h/835);
+  unit=Math.min(w/385,h/835);
   bg=surface(Math.round(w*pixel),Math.round(h*pixel));
   let b=bg.getContext('2d');b.scale(pixel,pixel);b.fillStyle='#080509';b.fillRect(0,0,w,h);
   let halo=b.createRadialGradient(w/2,h*.431,1,w/2,h*.441,310*unit);
@@ -148,9 +173,127 @@ function sparkle(x,y,r){
   ctx.quadraticCurveTo(x,y,x+r*.65,y);ctx.quadraticCurveTo(x,y,x,y+r);
   ctx.quadraticCurveTo(x,y,x-r*.65,y);ctx.quadraticCurveTo(x,y,x,y-r);ctx.fill();
 }
+// A soft depth buffer hides the rear surface and letters behind other petals.
+const stride=224,zmap=new Float32Array(stride*320);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const originY=-47;
+function project(list,t,still=false){
+  const flower=list===rose;
+  const spin=still?0:ease((t-3.35)/6.7);
+  const a=flower?-.2+tau*spin:still?0:Math.max(0,t-12.65)*.82;
+  const turn=flower?a:a-.27*sin(2*a);
+  const st=sin(turn),ct=cos(turn);
+  const tilt=flower?.62+.135*sin(spin*PI*2-.42):.11*sin(a);
+  const sp=sin(tilt),cp=cos(tilt);
+  const beat=(t-12.1)%1.57;
+  const scale=still||flower?1:1+.05*exp(-(((beat-.24)/.11)**2))+.024*exp(-(((beat-.51)/.10)**2));
+  const sway=flower?-.065+.045*sin(spin*tau):-.042*sin(a*2);
+  const ss=sin(sway),cs=cos(sway);
+  for(const l of layers)l.amount=still?1:ease((t-l.delay)/2.58);
+  zmap.fill(-1e4);
+  for(const p of list){
+    let petal=p.group>=0,green=p.group===-2;
+    const k=petal?layers[p.group].amount:0;
+    let x=p.x+p.dx*k,y=p.y+p.dy*k,z=p.z+p.dz*k;
+    let X=x*ct+z*st,Z=z*ct-x*st,Y=y;
+    if(!green){
+      Y=y*cp+Z*sp;
+      Z=Z*cp-y*sp;
+    }else{
+      Y+=Z*.13;
+    }
+    const perspective=scale*1000/(1000-Z*.59);
+    p.sx=(X*cs-Y*ss)*perspective;
+    p.sy=(Y*cs+X*ss)*perspective+(flower?originY:0);
+    p.depth=Z;
+    const key=p.key=(floor((p.sy+310)*.5)*stride+floor((p.sx+224)*.5));
+    const near=Z+(petal&&p.tone>.78?2:0);
+    if(near>zmap[key])zmap[key]=near;
+    let tone=p.tone;
+    if(flower){
+      if(petal)tone+=.105*(p.nz*ct-p.nx*st)-.10*(p.nx*ct+p.nz*st)+.03*sin(p.phase+t);
+      else tone+=Z*.0012;
+    }else{
+      const nx=p.nx*ct+p.nz*st,nz=(p.nz*ct-p.nx*st)*cp-p.ny*sp;
+      const light=clamp(-.45*nx-.57*p.ny+.71*nz);
+      const spec=clamp(-.36*nx-.44*p.ny+.82*nz);
+      tone=.22+.47*light+.46*spec**16+.51*(1-clamp(nz*2))**2;
+    }
+    p.color=(Math.round(clamp(tone+p.noise*.105)*11)+(green?12:0))*40;
+    p.size=(petal?13.85:green?14:15)*perspective;
+  }
+  for(const p of list){
+    const j=p.key,d=p.depth;
+    let behind=0;
+    for(let b=-stride;b<=stride;b+=stride){
+      const o=j+b;
+      behind=Math.max(behind,zmap[o-1]-d,zmap[o]-d,zmap[o+1]-d);
+    }
+    p.alpha=1-ease((behind-1)/10);
+    if(!flower){
+      const nz=(p.nz*ct-p.nx*st)*cp-p.ny*sp;
+      p.alpha*=ease((nz+.13)*4.3);
+    }
+  }
+}
+function drawLetter(p,x,y,alpha,size,color){
+  if(alpha<.025)return;
+  ctx.globalAlpha=Math.min(1,alpha);
+  ctx.drawImage(atlas,p.letter,color,40,40,x-size/2,y-size/2,size,size);
+}
+function scatter(a){
+  for(let i=a.length-1;i>0;i--){let j=floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  return a;
+}
+function transitionPairs(){
+  project(rose,10.15);project(heart,12.5);
+  const pairs=[];
+  // Match identical glyphs so a travelling letter never changes mid-flight.
+  for(const letter of new Set(word)){
+    const take=list=>scatter(list.filter(p=>p.alpha>.02&&word[p.letter/40]===letter)
+      .map(p=>({x:p.sx,y:p.sy,alpha:p.alpha,color:p.color,size:p.size,letter:p.letter})));
+    const from=take(rose),to=take(heart);
+    for(let i=0;i<Math.max(from.length,to.length);i++){
+      const a=from[i]||{...from[i%from.length],alpha:0};
+      const b=to[i]||{...to[i%to.length],alpha:0};
+      pairs.push({a,b,delay:rand()*.63,phase:rand()*tau});
+    }
+  }
+  return pairs;
+}
+const pairs=transitionPairs();
+function scene(t,reduce){
+  if(!reduce&&t>10.15&&t<12.5){
+    for(const {a,b,delay,phase} of pairs){
+      const k=ease((t-10.15-delay)/1.72),arc=sin(PI*k);
+      const x=mix(a.x,b.x,k)+arc*(sin(phase)*71+cos(phase)*16);
+      const y=mix(a.y,b.y,k)+arc*(cos(phase)*59-24);
+      const color=k<.2+.48*delay?a.color:b.color;
+      drawLetter(a,x,y,mix(a.alpha,b.alpha,k)*(1-.49*arc),mix(a.size,b.size,k),color);
+    }
+    return;
+  }
+  const flower=reduce?t<6:t<=10.15,list=flower?rose:heart;
+  project(list,t,reduce);
+  const fade=reduce?ease(abs(t-6)*2.5):1;
+  for(const p of list){
+    if(p.alpha<.02)continue;
+    let x=p.sx,y=p.sy,opacity=p.alpha*fade;
+    if(flower&&!reduce&&t<3.1){
+      const delay=.83*(p.noise+.5)+.00145*(250-y);
+      const fly=1-ease((t+.16-delay)/1.68);
+      if(fly===1)continue;
+      const radius=315+160*(.5+.5*cos(p.phase*5));
+      x=mix(x,cos(p.phase+1.54*fly)*radius,fly);
+      y=mix(y,sin(p.phase+1.54*fly)*radius,fly);
+      opacity*=1-fly;
+    }
+    drawLetter(p,x,y,opacity,p.size,p.color);
+  }
+}
 function render(t){
   ctx.globalAlpha=1;ctx.drawImage(bg,0,0,w,h);
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce=reduced.matches;
   const time=reduce?0:t;
   for(let v of dust){
     let x=w*v.x,y=h*((v.y+2-time*v.s*.005%1)%1),pulse=.5+.5*sin(time*v.s*1.7+v.f);
@@ -160,40 +303,15 @@ function render(t){
     else {ctx.beginPath();ctx.arc(x,y,v.r,0,PI*2);ctx.fill()}
   }
   ctx.save();ctx.translate(w*.5,h*.47);ctx.scale(unit,unit);
-  let beat=(time+1.24)%1.52;
-  let pulse=1+(reduce?0:.057*exp(-(((beat-.24)/.11)**2))+.029*exp(-(((beat-.49)/.1)**2)));
-  let open=ease((t-1.6)/2.25),sway=sin(time*1.38);
-  for(const p of field){
-    let {a,b}=p;
-    const u=reduce?1:ease((t-p.lag+.18)/1.94);
-    const m=reduce?ease((t-5.7)/.6):ease((t-6.1-p.delay)/2.15);
-    let alpha=(p.extraA?m:p.extraB?1-m:1)*mix(a.alpha,b.alpha,m);
-    if(reduce)alpha*=Math.abs(1-2*m);
-    else alpha*=clamp(u*2+.06)*(.3+.7*u)*(1-.52*sin(PI*m));
-    if(alpha<.025)continue;
-    const bend=a.green?0:(1-open)*(reduce?0:1);
-    let x=a.x*(1-.38*bend)+sway*(250-a.y)*.009;
-    let y=a.y-bend*a.x*a.x*.00165+1.45*sway;
-    if(u<1){
-      let angle=p.f+(1-u)*1.9;
-      x=mix(cos(angle)*p.r,x,u);y=mix(sin(angle)*p.r,y,u);
-    }
-    const spin=reduce?0:sin(m*PI);
-    x=mix(x,b.x*pulse,m)+spin*(96*cos(p.f)+p.twist*50);
-    y=mix(y,b.y*pulse,m)+spin*(85*sin(p.f)-30);
-    let tw=sin(time*2.7+p.f+y*.036);
-    ctx.globalAlpha=clamp(alpha*(.95+.13*tw));
-    let sz=13.1+.44*tw+spin*2.1;
-    ctx.drawImage(atlas,p.s,m>p.delay+.09?p.br:p.ar,40,40,x-sz/2,y-sz/2,sz,sz);
-  }
+  scene(t,reduce);
   ctx.restore();ctx.globalAlpha=1;
-  replay.disabled=t<(reduce?6.4:9.1);
+  replay.disabled=t<(reduce?6.4:12.55);
 }
 let elapsed=0,previous=0;
 function tick(now){
   if(!previous)previous=now;
   let delta=now-previous;
-  if(delta>=1000/(elapsed<9?60:32)-1||elapsed===0){
+  if(delta>=1000/(elapsed<3?55:36)-1||elapsed===0){
     elapsed+=Math.min(.1,delta/1000);previous=now;render(elapsed);
   }
   requestAnimationFrame(tick);
@@ -205,3 +323,5 @@ resize();requestAnimationFrame(tick);
 </script>
 </body>
 </html>
+
+
